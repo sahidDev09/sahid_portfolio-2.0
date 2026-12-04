@@ -257,7 +257,7 @@ export default function AdminProjects() {
                 <X size={20} />
               </button>
             </div>
-            <p className="text-sm text-zinc-400 mb-4">Drag to change position, then click Save All.</p>
+            <p className="text-sm text-zinc-400 mb-4">Drag to change position, then click Save Order.</p>
             <Reorder.Group axis="y" values={projects} onReorder={setProjects} className="space-y-2 overflow-y-auto">
               {projects.map((proj, i) => (
                 <Reorder.Item key={proj.id} value={proj} className="flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-white/10 rounded-xl cursor-grab active:cursor-grabbing select-none">
@@ -267,8 +267,8 @@ export default function AdminProjects() {
                 </Reorder.Item>
               ))}
             </Reorder.Group>
-            <button onClick={() => setReorderOpen(false)} className="mt-6 px-6 py-2 bg-[#8001ff] hover:bg-[#9832ff] text-white rounded-xl font-bold transition-all">
-              Done
+            <button onClick={async () => { await handleSave(); setReorderOpen(false); }} disabled={saving} className="mt-6 px-6 py-2 bg-[#8001ff] hover:bg-[#9832ff] text-white rounded-xl font-bold transition-all disabled:opacity-50">
+              {saving ? "Saving..." : "Save Order"}
             </button>
           </div>
         </div>
