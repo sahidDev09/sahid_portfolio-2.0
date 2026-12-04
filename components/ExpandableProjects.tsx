@@ -62,30 +62,30 @@ const fallbackProjects: Project[] = [
   },
 ];
 
-const resolveProjectMeta = (rawTitle: string, index: number, rawType?: string) => {
+const resolveProjectMeta = (rawTitle: string, rawType?: string) => {
   const lower = (rawTitle || "").toLowerCase();
 
-  if (lower.includes("learnica") || index === 0) {
+  if (lower.includes("learnica")) {
     return {
-      title: "Learnica",
+      title: rawTitle,
       type: "Online Learning Platform",
     };
   }
-  if (lower.includes("career") || lower.includes("job") || index === 1) {
+  if (lower.includes("career") || lower.includes("job")) {
     return {
-      title: "CareerLinker",
+      title: rawTitle,
       type: "Job Portal with Admin Control",
     };
   }
-  if (lower.includes("meetup") || lower.includes("restaurant") || index === 2) {
+  if (lower.includes("meetup") || lower.includes("restaurant")) {
     return {
-      title: "Meet-up Restaurant",
+      title: rawTitle,
       type: "Full Functional Restaurant Management System",
     };
   }
-  if (lower.includes("palace") || lower.includes("resort") || lower.includes("hotel") || index === 3) {
+  if (lower.includes("palace") || lower.includes("resort") || lower.includes("hotel")) {
     return {
-      title: "The Palace Luxury Resort",
+      title: rawTitle,
       type: "5 Star Hotel Management",
     };
   }
@@ -168,7 +168,7 @@ const ExpandableProjects = () => {
           console.error("Error fetching projects from Supabase:", error);
         } else if (data && data.length > 0) {
           const mappedProjects: Project[] = data.map((project: any, index: number) => {
-            const meta = resolveProjectMeta(project.title, index, project.type || project.category);
+            const meta = resolveProjectMeta(project.title, project.type || project.category);
             return {
               id: project.id ?? index + 1,
               title: meta.title,
