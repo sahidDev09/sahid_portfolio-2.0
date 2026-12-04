@@ -63,6 +63,7 @@ const fallbackProjects: Project[] = [
 ];
 
 const resolveProjectMeta = (rawTitle: string, rawType?: string) => {
+  if (rawType) return { title: rawTitle, type: rawType };
   const lower = (rawTitle || "").toLowerCase();
 
   if (lower.includes("learnica")) {

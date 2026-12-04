@@ -10,6 +10,7 @@ interface ProjectData {
   id: any;
   title: string;
   slug: string;
+  type: string | null;
   image_url: string;
   content: string;
   tech_stack: string[];
@@ -45,6 +46,7 @@ export default function AdminProjects() {
       id: "temp-" + Date.now(),
       title: "New Project",
       slug: "project-slug",
+      type: "",
       image_url: "",
       content: "Explain your project here...",
       tech_stack: ["Next.js", "Tailwind"],
@@ -200,6 +202,12 @@ export default function AdminProjects() {
                 label="Identifier / Slug" 
                 value={proj.slug} 
                 onChange={(e) => handleUpdate(proj.id, "slug", e.target.value)} 
+              />
+              <FormInput 
+                label="Project Type" 
+                value={proj.type ?? ""} 
+                onChange={(e) => handleUpdate(proj.id, "type", e.target.value)} 
+                placeholder="e.g. Online Learning Platform"
               />
             </div>
 
