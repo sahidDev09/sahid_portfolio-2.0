@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { FormInput, FormTextarea } from "@/components/admin/FormElements";
-import { Loader2, Plus, Trash2, Save, MoveUp, MoveDown, ExternalLink, Code } from "lucide-react";
+import { Loader2, Plus, Trash2, Save, MoveUp, MoveDown, ExternalLink, Code, GripVertical, ArrowUpDown, X } from "lucide-react";
+import { Reorder } from "framer-motion";
 
 interface ProjectData {
   id: any;
@@ -21,6 +22,7 @@ export default function AdminProjects() {
   const [projects, setProjects] = useState<ProjectData[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [reorderOpen, setReorderOpen] = useState(false);
   const supabase = createClient();
 
   const fetchProjects = async () => {
@@ -48,9 +50,10 @@ export default function AdminProjects() {
       tech_stack: ["Next.js", "Tailwind"],
       live_url: "",
       code_url: "",
-      display_order: projects.length
+      display_order: 0
     };
-    setProjects([...projects, newProj]);
+    setProjects([newProj, ...projects]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleDelete = async (id: any) => {
@@ -129,6 +132,14 @@ export default function AdminProjects() {
         </div>
         <div className="flex gap-4">
           <button
+            onClick={() => setReorderOpen(true)}
+            disabled={projects.length < 2}
+            className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all disabled:opacity-50"
+          >
+            <ArrowUpDown size={18} />
+            Reorder
+          </button>
+          <button
             onClick={handleAdd}
             className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all"
           >
@@ -147,8 +158,15 @@ export default function AdminProjects() {
       </div>
 
       <div className="space-y-8">
-        {projects.map((proj, index) => (
-          <div key={proj.id} className="relative group bg-zinc-900/40 border border-white/5 p-8 rounded-3xl backdrop-blur-sm">
+        {projects.map((proj, index) => {
+          const isNew = typeof proj.id === "string" && proj.id.startsWith("temp-");
+          return (
+          <div key={proj.id} className={`relative group bg-zinc-900/40 border p-8 rounded-3xl backdrop-blur-sm ${isNew ? "border-[#8001ff] ring-2 ring-[#8001ff]/40" : "border-white/5"}`}>
+            {isNew && (
+              <span className="absolute -top-3 left-8 px-3 py-1 text-xs font-bold rounded-full bg-[#8001ff] text-white">
+                New · Unsaved
+              </span>
+            )}
             <div className="absolute -left-12 top-1/2 -translate-y-1/2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
               <button 
                 onClick={() => move(index, -1)} 
@@ -226,8 +244,35 @@ export default function AdminProjects() {
               />
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
+
+      {reorderOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" onClick={() => setReorderOpen(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Reorder projects" className="w-full max-w-lg max-h-[80vh] flex flex-col bg-zinc-950 border border-white/10 rounded-3xl p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-bold font-heading">Reorder Projects</h2>
+              <button onClick={() => setReorderOpen(false)} aria-label="Close" className="text-zinc-400 hover:text-white">
+                <X size={20} />
+              </button>
+            </div>
+            <p className="text-sm text-zinc-400 mb-4">Drag to change position, then click Save All.</p>
+            <Reorder.Group axis="y" values={projects} onReorder={setProjects} className="space-y-2 overflow-y-auto">
+              {projects.map((proj, i) => (
+                <Reorder.Item key={proj.id} value={proj} className="flex items-center gap-3 px-4 py-3 bg-zinc-900 border border-white/10 rounded-xl cursor-grab active:cursor-grabbing select-none">
+                  <GripVertical size={18} className="text-zinc-500" />
+                  <span className="text-zinc-500 text-sm w-5">{i + 1}</span>
+                  <span className="truncate">{proj.title || "Untitled"}</span>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+            <button onClick={() => setReorderOpen(false)} className="mt-6 px-6 py-2 bg-[#8001ff] hover:bg-[#9832ff] text-white rounded-xl font-bold transition-all">
+              Done
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
