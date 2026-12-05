@@ -120,12 +120,12 @@ export default function AdminEducation() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-2">Education</h1>
           <p className="text-zinc-400">Manage your educational qualifications.</p>
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-3 md:gap-4">
           <button
             onClick={handleAdd}
             className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all"
@@ -146,8 +146,8 @@ export default function AdminEducation() {
 
       <div className="space-y-6">
         {education.map((edu, index) => (
-          <div key={edu.id || `new-${index}`} className="relative group bg-zinc-900/40 border border-white/5 p-8 rounded-3xl backdrop-blur-sm">
-            <div className="absolute -left-12 top-1/2 -translate-y-1/2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div key={edu.id || `new-${index}`} className="relative group bg-zinc-900/40 border border-white/5 p-5 md:p-8 rounded-3xl backdrop-blur-sm">
+            <div className="flex gap-2 mb-4 md:mb-0 md:absolute md:-left-12 md:top-1/2 md:-translate-y-1/2 md:flex-col md:opacity-0 md:group-hover:opacity-100 transition-opacity">
               <button 
                 onClick={() => move(index, -1)} 
                 className="p-1 hover:text-[#8001ff] transition-colors disabled:opacity-30" 
@@ -164,7 +164,7 @@ export default function AdminEducation() {
               </button>
             </div>
 
-            <div className="absolute top-8 right-8 text-right space-y-4">
+            <div className="flex items-center justify-between gap-4 mb-4 md:mb-0 md:block md:absolute md:top-8 md:right-8 md:text-right md:space-y-4">
               <button onClick={() => handleDelete(index)} className="text-zinc-500 hover:text-red-500 transition-colors">
                 <Trash2 size={22} />
               </button>

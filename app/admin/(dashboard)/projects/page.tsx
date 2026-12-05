@@ -127,12 +127,12 @@ export default function AdminProjects() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-2">Projects</h1>
           <p className="text-zinc-400">Manage your featured work.</p>
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-3 md:gap-4">
           <button
             onClick={() => setReorderOpen(true)}
             disabled={projects.length < 2}
@@ -163,13 +163,13 @@ export default function AdminProjects() {
         {projects.map((proj, index) => {
           const isNew = typeof proj.id === "string" && proj.id.startsWith("temp-");
           return (
-          <div key={proj.id} className={`relative group bg-zinc-900/40 border p-8 rounded-3xl backdrop-blur-sm ${isNew ? "border-[#8001ff] ring-2 ring-[#8001ff]/40" : "border-white/5"}`}>
+          <div key={proj.id} className={`relative group bg-zinc-900/40 border p-5 md:p-8 rounded-3xl backdrop-blur-sm ${isNew ? "border-[#8001ff] ring-2 ring-[#8001ff]/40" : "border-white/5"}`}>
             {isNew && (
               <span className="absolute -top-3 left-8 px-3 py-1 text-xs font-bold rounded-full bg-[#8001ff] text-white">
                 New · Unsaved
               </span>
             )}
-            <div className="absolute -left-12 top-1/2 -translate-y-1/2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="flex gap-2 mb-4 md:mb-0 md:absolute md:-left-12 md:top-1/2 md:-translate-y-1/2 md:flex-col md:opacity-0 md:group-hover:opacity-100 transition-opacity">
               <button 
                 onClick={() => move(index, -1)} 
                 className="p-1 hover:text-[#8001ff] transition-colors disabled:opacity-30" 
@@ -186,7 +186,7 @@ export default function AdminProjects() {
               </button>
             </div>
 
-            <div className="absolute top-8 right-8">
+            <div className="absolute top-5 right-5 md:top-8 md:right-8">
               <button onClick={() => handleDelete(proj.id)} className="text-zinc-500 hover:text-red-500 transition-colors">
                 <Trash2 size={20} />
               </button>

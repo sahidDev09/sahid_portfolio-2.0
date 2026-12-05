@@ -68,7 +68,7 @@ export default function AdminHero() {
         <p className="text-zinc-400">Manage your main landing page content.</p>
       </div>
 
-      <form onSubmit={handleSave} className="bg-zinc-900/40 border border-white/5 p-8 rounded-3xl backdrop-blur-sm space-y-6">
+      <form onSubmit={handleSave} className="bg-zinc-900/40 border border-white/5 p-5 md:p-8 rounded-3xl backdrop-blur-sm space-y-6">
         <FormInput 
           label="Name" 
           value={data?.name} 

@@ -14,7 +14,9 @@ import {
   Wrench,
   GraduationCap,
   Github,
-  FileText
+  FileText,
+  Menu,
+  X
 } from "lucide-react";
 
 export default function AdminLayout({
@@ -24,6 +26,11 @@ export default function AdminLayout({
 }) {
   const router = useRouter();
   const [authenticated, setAuthenticated] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close the mobile menu after navigating
+  useEffect(() => setMenuOpen(false), [pathname]);
 
   useEffect(() => {
     const isAuth = localStorage.getItem("admin_auth");
@@ -43,8 +50,23 @@ export default function AdminLayout({
 
   return (
     <div className="flex h-screen bg-[#050505] text-white overflow-hidden">
+      {/* Mobile top bar */}
+      <div className="md:hidden fixed top-0 inset-x-0 z-30 h-14 flex items-center justify-between px-4 border-b border-white/10 bg-black/80 backdrop-blur-md">
+        <span className="font-heading font-bold text-lg tracking-tight">Admin Panel</span>
+        <button onClick={() => setMenuOpen(true)} aria-label="Open menu" className="p-2 -mr-2 text-zinc-300 hover:text-white">
+          <Menu size={22} />
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div className="md:hidden fixed inset-0 z-40 bg-black/60" onClick={() => setMenuOpen(false)} />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-64 border-r border-white/10 flex flex-col pt-8 bg-black/40 backdrop-blur-md">
+      <aside className={`fixed inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 md:static md:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"} border-r border-white/10 flex flex-col pt-8 bg-[#050505] md:bg-black/40 backdrop-blur-md overflow-y-auto`}>
+        <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="md:hidden absolute top-4 right-4 p-2 text-zinc-400 hover:text-white">
+          <X size={20} />
+        </button>
         <div className="px-6 mb-10 flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#8001ff] to-[#9832ff] flex items-center justify-center font-bold">
             A
@@ -83,8 +105,8 @@ export default function AdminLayout({
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto p-8 relative" data-lenis-prevent>
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#8001ff]/5 rounded-full blur-[120px] pointer-events-none" />
+      <main className="flex-1 min-w-0 overflow-y-auto p-4 pt-20 md:p-8 relative" data-lenis-prevent>
+        <div className="absolute top-0 right-0 w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-[#8001ff]/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-[1600px] mx-auto w-full">
           {children}
         </div>

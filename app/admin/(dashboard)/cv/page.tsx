@@ -116,7 +116,7 @@ export default function AdminCV() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-zinc-900/40 border border-white/5 p-8 rounded-3xl backdrop-blur-sm">
+          <div className="bg-zinc-900/40 border border-white/5 p-5 md:p-8 rounded-3xl backdrop-blur-sm">
             <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
               <CheckCircle2 className="text-[#8001ff]" size={20} />
               Current Status
@@ -124,7 +124,7 @@ export default function AdminCV() {
 
             {cvFile ? (
               <div className="space-y-6">
-                <div className="flex items-center justify-between p-6 bg-white/5 border border-white/10 rounded-2xl group hover:border-[#8001ff]/30 transition-all">
+                <div className="flex flex-wrap items-center justify-between gap-4 p-4 md:p-6 bg-white/5 border border-white/10 rounded-2xl group hover:border-[#8001ff]/30 transition-all">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 rounded-2xl bg-[#8001ff]/10 flex items-center justify-center text-[#8001ff] group-hover:scale-110 transition-transform">
                       <FileText size={28} />
@@ -178,7 +178,7 @@ export default function AdminCV() {
         </div>
 
         <div className="space-y-6">
-          <div className="bg-zinc-900/40 border border-white/5 p-8 rounded-3xl backdrop-blur-sm">
+          <div className="bg-zinc-900/40 border border-white/5 p-5 md:p-8 rounded-3xl backdrop-blur-sm">
             <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
               <Upload className="text-[#8001ff]" size={20} />
               {cvFile ? "Update CV" : "Upload New"}

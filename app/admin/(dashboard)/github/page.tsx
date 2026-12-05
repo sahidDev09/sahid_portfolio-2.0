@@ -75,7 +75,7 @@ export default function AdminGithub() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-2">GitHub Activity</h1>
           <p className="text-zinc-400">Manage the activity rings shown on your profile.</p>

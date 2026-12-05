@@ -115,12 +115,12 @@ export default function AdminSkills() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold font-heading mb-2">Modern Skills</h1>
           <p className="text-zinc-400">Manage the skills displayed on your about section.</p>
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-3 md:gap-4">
           <button
             onClick={handleAdd}
             className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all"
@@ -139,7 +139,7 @@ export default function AdminSkills() {
         </div>
       </div>
 
-      <div className="bg-zinc-900/40 border border-white/5 rounded-3xl backdrop-blur-sm overflow-hidden">
+      <div className="bg-zinc-900/40 border border-white/5 rounded-3xl backdrop-blur-sm overflow-x-auto">
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-white/5 bg-white/5">

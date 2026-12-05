@@ -65,7 +65,7 @@ export default function AdminAbout() {
         <p className="text-zinc-400">Manage your profile information and bio.</p>
       </div>
 
-      <form onSubmit={handleSave} className="bg-zinc-900/40 border border-white/5 p-8 rounded-3xl backdrop-blur-sm space-y-6">
+      <form onSubmit={handleSave} className="bg-zinc-900/40 border border-white/5 p-5 md:p-8 rounded-3xl backdrop-blur-sm space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <FormInput 
             label="Name" 

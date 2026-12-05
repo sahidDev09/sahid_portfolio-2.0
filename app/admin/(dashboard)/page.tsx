@@ -10,7 +10,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-bold font-heading mb-2">Welcome Back, Sahid</h1>
+        <h1 className="text-3xl md:text-4xl font-bold font-heading mb-2">Welcome Back, Sahid</h1>
         <p className="text-zinc-400">Here&apos;s an overview of your portfolio performance and sections.</p>
       </div>
 
